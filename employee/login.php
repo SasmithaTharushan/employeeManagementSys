@@ -10,7 +10,7 @@ $email = '';
 if (is_post()) {
     verify_csrf();
     $email = input('email');
-    if (($wait = login_lock_remaining()) > 0) {
+    if (($wait = login_lock_remaining('employee', $email)) > 0) {
         $error = "Too many failed attempts. Try again in $wait seconds.";
     } elseif (!attempt_login('employee', $email, (string) ($_POST['password'] ?? ''))) {
         $error = 'The email or password is incorrect.';

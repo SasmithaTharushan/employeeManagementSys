@@ -20,3 +20,5 @@ jobs:
           find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
       - name: Run payroll tests
         run: php tests/payroll_test.php
+      - name: Run login lockout tests
+        run: php tests/login_lockout_test.php

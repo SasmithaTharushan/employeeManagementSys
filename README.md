@@ -73,7 +73,7 @@ Each login page also has a one-click **Use demo** button.
 | Password leaks | `password_hash()` (bcrypt) + `password_verify()`, hashes upgraded automatically |
 | Cross-site request forgery | **CSRF token** on every form, and all changes go through POST |
 | Cross-site scripting | All output escaped with `htmlspecialchars()` |
-| Session fixation / brute force | Session ID regenerated on login, HttpOnly + SameSite cookies, lockout after 5 failed logins |
+| Session fixation / brute force | Session ID regenerated on login, HttpOnly + SameSite cookies, lockout after 5 failed logins, stored in the database per account and IP address |
 | Data access | Employees can only open **their own finalized** payslips |
 | CSV formula injection | Cells starting with `= + - @` are escaped |
 
@@ -136,6 +136,7 @@ All rates are in one function, `payroll_rates()` in [`includes/payroll.php`](inc
 ```bash
 php tests/payroll_test.php
 # All 20 checks passed.
+php tests/login_lockout_test.php
 ```
 
 > ⚠️ Tax bands change with each national budget. Check the latest [IRD APIT tables](https://www.ird.gov.lk) before using this for real payroll.

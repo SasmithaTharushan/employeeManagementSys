@@ -42,8 +42,34 @@ $pending = all(
       WHERE l.status = 'pending' ORDER BY l.start_date LIMIT 5"
 );
 
+// First-run checklist: shown until the basics of a new installation are in place.
+$setup = [
+    ['Add a department', 'admin/departments.php', (bool) scalar('SELECT 1 FROM departments LIMIT 1')],
+    ['Add your first employee', 'admin/employee-form.php', $activeEmployees > 0],
+    ['Finalize your first payroll', 'admin/payroll.php', $lastFinal !== null],
+];
+$setupDone = count(array_filter(array_column($setup, 2)));
+
 render_header('Dashboard', 'admin', 'dashboard', 'Good ' . (date('H') < 12 ? 'morning' : (date('H') < 17 ? 'afternoon' : 'evening')) . ', ' . explode(' ', $admin['name'])[0] . '. Here is how things look today.');
 ?>
+
+<?php if ($setupDone < count($setup)): ?>
+    <div class="card-app mb-4">
+        <div class="card-header-app"><h2>Get started</h2><span class="small text-body-secondary"><?= $setupDone ?> of <?= count($setup) ?> done</span></div>
+        <ol class="card-body-app list-unstyled d-grid gap-2 mb-0">
+            <?php foreach ($setup as [$label, $path, $done]): ?>
+                <li class="d-flex align-items-center gap-2">
+                    <i class="bi <?= $done ? 'bi-check-circle-fill text-success' : 'bi-circle text-body-secondary' ?>" aria-hidden="true"></i>
+                    <?php if ($done): ?>
+                        <span class="text-body-secondary text-decoration-line-through"><?= e($label) ?></span><span class="visually-hidden">(done)</span>
+                    <?php else: ?>
+                        <a href="<?= e(url($path)) ?>"><?= e($label) ?></a>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+<?php endif; ?>
 
 <?php if (!$currentRun): ?>
     <div class="card-app card-body-app mb-4 d-flex flex-wrap align-items-center gap-3">
