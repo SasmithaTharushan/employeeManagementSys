@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: Check syntax
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: Run payroll tests
+        run: php tests/payroll_test.php
