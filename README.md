@@ -47,6 +47,7 @@ Each login page also has a one-click **Use demo** button.
 ## ✨ Features
 
 ### 🇱🇰 Payroll built for Sri Lanka
+- **Bulk import:** add many employees from a CSV file; nothing is saved unless every line is valid.
 - **One-click monthly payroll:** creates a draft payslip for every active employee. Adjust overtime, no-pay days or other deductions, recalculate, then finalize and lock it.
 - **EPF and ETF:** employee 8%, employer 12% and ETF 3% on EPF-liable earnings.
 - **APIT (Tax Table 01):** progressive monthly tax with the 2025/26 relief of Rs. 150,000 and the 6% → 36% bands.

@@ -22,3 +22,5 @@ jobs:
         run: php tests/payroll_test.php
       - name: Run login lockout tests
         run: php tests/login_lockout_test.php
+      - name: Run employee import tests
+        run: php tests/import_test.php

@@ -55,6 +55,7 @@ render_header('Employees', 'admin', 'employees', 'Everyone on the payroll, with 
         </ul>
         <div class="d-flex gap-2">
             <input class="form-control" type="search" placeholder="Search name, NIC, department…" data-filter="#empTable" style="min-width:240px">
+            <a class="btn btn-outline-primary text-nowrap" href="<?= e(url('admin/employee-import.php')) ?>"><i class="bi bi-upload"></i> Import CSV</a>
             <a class="btn btn-primary text-nowrap" href="<?= e(url('admin/employee-form.php')) ?>"><i class="bi bi-plus-lg"></i> Add employee</a>
         </div>
     </div>
