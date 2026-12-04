@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/attendance.php';
+
 /**
  * Sri Lankan statutory payroll rules.
  *
@@ -138,6 +140,7 @@ function nopay_days_in_period(int $employeeId, string $period): float
 function create_payroll_run(string $period, int $adminId): int
 {
     $monthEnd = date('Y-m-t', strtotime($period . '-01'));
+    ensure_attendance_table(); // before the transaction: MySQL commits implicitly on CREATE TABLE
     $pdo = db();
     $pdo->beginTransaction();
     try {
@@ -153,7 +156,7 @@ function create_payroll_run(string $period, int $adminId): int
         );
         foreach ($employees as $emp) {
             save_payslip($runId, $emp, [
-                'ot_hours' => 0,
+                'ot_hours' => attendance_overtime((int) $emp['id'], $period),
                 'nopay_days' => nopay_days_in_period((int) $emp['id'], $period),
                 'other_deductions' => 0,
             ]);

@@ -24,3 +24,5 @@ jobs:
         run: php tests/login_lockout_test.php
       - name: Run employee import tests
         run: php tests/import_test.php
+      - name: Run attendance tests
+        run: php tests/attendance_test.php

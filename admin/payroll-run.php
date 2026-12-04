@@ -35,7 +35,7 @@ if (is_post()) {
         $monthEnd = date('Y-m-t', strtotime($run['period'] . '-01'));
         foreach (all("SELECT * FROM employees WHERE status = 'active' AND (join_date IS NULL OR join_date <= ?)", [$monthEnd]) as $emp) {
             save_payslip($runId, $emp, [
-                'ot_hours' => $old[(int) $emp['id']]['ot_hours'] ?? 0,
+                'ot_hours' => $old[(int) $emp['id']]['ot_hours'] ?? attendance_overtime((int) $emp['id'], $run['period']),
                 'other_deductions' => $old[(int) $emp['id']]['other_deductions'] ?? 0,
                 'nopay_days' => nopay_days_in_period((int) $emp['id'], $run['period']),
             ]);

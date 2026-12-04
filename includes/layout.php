@@ -23,6 +23,7 @@ function nav_items(string $role): array
     return [
         'dashboard' => ['employee/dashboard.php', 'bi-grid-1x2', 'Dashboard'],
         'payslips'  => ['employee/payslips.php', 'bi-receipt', 'My payslips'],
+        'attendance' => ['employee/attendance.php', 'bi-clock', 'Attendance'],
         'leave'     => ['employee/leave.php', 'bi-calendar2-plus', 'Leave'],
         'profile'   => ['employee/profile.php', 'bi-person-vcard', 'My profile'],
     ];
