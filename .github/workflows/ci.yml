@@ -26,3 +26,5 @@ jobs:
         run: php tests/import_test.php
       - name: Run attendance tests
         run: php tests/attendance_test.php
+      - name: Run email tests
+        run: php tests/mail_test.php

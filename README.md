@@ -47,6 +47,7 @@ Each login page also has a one-click **Use demo** button.
 ## ✨ Features
 
 ### 🇱🇰 Payroll built for Sri Lanka
+- **Payslips by email:** set `SMTP_USER` and `SMTP_PASS` (for Gmail, an app password) and an **Email payslips** button appears on finalized payroll. Only the sending address is emailed unless `MAIL_ALLOW` lists others (or `*`).
 - **Attendance:** employees clock in and out; time beyond a 9-hour day (including the meal break) is added to draft payroll as overtime.
 - **Bulk import:** add many employees from a CSV file; nothing is saved unless every line is valid.
 - **One-click monthly payroll:** creates a draft payslip for every active employee. Adjust overtime, no-pay days or other deductions, recalculate, then finalize and lock it.

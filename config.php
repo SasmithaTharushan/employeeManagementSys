@@ -17,6 +17,15 @@ return [
     'demo_mode' => getenv('DEMO_MODE') !== '0',
     // "files" (default) or "database" (needed when the app runs on several instances)
     'session_driver' => getenv('SESSION_DRIVER') ?: ($url ? 'database' : 'files'),
+    // Email (off until SMTP_USER and SMTP_PASS are set). For Gmail, SMTP_PASS is an app password.
+    'mail' => [
+        'host'  => getenv('SMTP_HOST') ?: 'smtp.gmail.com',
+        'port'  => (int) (getenv('SMTP_PORT') ?: 465),
+        'user'  => getenv('SMTP_USER') ?: '',
+        'pass'  => getenv('SMTP_PASS') ?: '',
+        // Extra addresses that may be emailed, comma separated, or * for anyone.
+        'allow' => getenv('MAIL_ALLOW') ?: '',
+    ],
     'db' => [
         // "mysql" (XAMPP / shared hosting / TiDB) or "sqlite" (zero-setup demo)
         'driver'      => $url ? 'mysql' : (getenv('DB_DRIVER') ?: 'mysql'),

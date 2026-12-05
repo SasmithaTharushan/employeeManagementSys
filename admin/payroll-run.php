@@ -14,6 +14,16 @@ if (is_post()) {
     verify_csrf();
     $action = input('action');
 
+    if (!$isDraft && $action === 'email' && mail_enabled()) {
+        try {
+            $result = email_payslips($run);
+            flash('success', "{$result['sent']} payslip(s) emailed. {$result['skipped']} skipped because the address is not allowed.");
+        } catch (RuntimeException $e) {
+            flash('danger', 'Payslips were not all sent. ' . $e->getMessage());
+        }
+        redirect('admin/payroll-run.php?id=' . $runId);
+    }
+
     if (!$isDraft) {
         flash('danger', 'This payroll is finalized and can no longer be changed.');
         redirect('admin/payroll-run.php?id=' . $runId);
@@ -103,6 +113,9 @@ render_header(
                     <button class="btn btn-outline-primary" name="action" value="save"><i class="bi bi-calculator"></i> Save &amp; recalculate</button>
                     <button class="btn btn-primary" name="action" value="finalize" data-confirm-click="Finalize payroll for <?= e(period_label($run['period'])) ?>? It can't be edited afterwards."><i class="bi bi-lock"></i> Finalize</button>
                 <?php else: ?>
+                    <?php if (mail_enabled()): ?>
+                        <button class="btn btn-primary" name="action" value="email" data-confirm-click="Email payslips for <?= e(period_label($run['period'])) ?> now?"><i class="bi bi-envelope"></i> Email payslips</button>
+                    <?php endif; ?>
                     <a class="btn btn-outline-primary" href="<?= e(url('admin/epf-report.php?run=' . $runId)) ?>"><i class="bi bi-file-earmark-bar-graph"></i> EPF / ETF / APIT report</a>
                     <a class="btn btn-outline-primary" href="<?= e(url('admin/epf-report.php?run=' . $runId . '&format=bank')) ?>"><i class="bi bi-download"></i> Bank transfer CSV</a>
                 <?php endif; ?>
